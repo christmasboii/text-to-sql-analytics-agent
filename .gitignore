@@ -1,0 +1,23 @@
+# data & secrets
+data/
+*.zip
+*.csv
+*.parquet
+*.duckdb
+*.duckdb.wal
+.env
+# models
+models/
+*.pkl
+*.joblib
+*.txt.model
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+!reports/**/*.csv
+!exports/**/*.csv
+!evals/**/*.csv
