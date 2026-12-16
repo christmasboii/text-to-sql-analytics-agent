@@ -1,0 +1,6 @@
+data/
+.env
+.cache/
+.venv/
+__pycache__/
+evals/results/

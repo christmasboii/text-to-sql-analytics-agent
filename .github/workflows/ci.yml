@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: pytest -q
+
+  eval-subset:
+    # Runs a 10-question agent eval on real data when the repo has the two secrets set:
+    #   gh secret set GEMINI_API_KEY ; gh secret set KAGGLE_API_TOKEN
+    needs: lint-test
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -n "$GEMINI_API_KEY" ] && [ -n "$KAGGLE_API_TOKEN" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "Secrets not set: skipping eval"; fi
+      - if: steps.secrets.outputs.ok == 'true'
+        run: pip install -r requirements.txt
+      - if: steps.secrets.outputs.ok == 'true'
+        name: Download Olist and build DuckDB
+        run: |
+          mkdir -p ~/.kaggle data && printf '%s' "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token
+          kaggle datasets download -d olistbr/brazilian-ecommerce -p data --unzip
+          python -m src.build_db
+      - if: steps.secrets.outputs.ok == 'true'
+        name: Eval subset (every 6th question = 10 questions, all tiers)
+        run: |
+          python -m evals.run_eval --modes agent --every 6 --out evals/ci
+          python -c "import pandas as pd, sys; a = pd.read_csv('evals/ci/summary.csv').accuracy.iloc[0]; print('accuracy', a); sys.exit(0 if a >= 0.6 else 1)"
+      - if: steps.secrets.outputs.ok == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-subset
+          path: evals/ci/

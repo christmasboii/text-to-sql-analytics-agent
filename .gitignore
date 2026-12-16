@@ -21,3 +21,5 @@ __pycache__/
 !reports/**/*.csv
 !exports/**/*.csv
 !evals/**/*.csv
+.cache/
+evals/run_log.txt

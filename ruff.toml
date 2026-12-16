@@ -1,0 +1,8 @@
+line-length = 130
+
+[lint]
+select = ["E", "F", "W", "I"]
+
+[lint.per-file-ignores]
+"evals/questions.py" = ["E501"]
+"tests/*" = ["E501"]
