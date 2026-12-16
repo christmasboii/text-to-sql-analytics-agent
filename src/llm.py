@@ -61,7 +61,10 @@ class GeminiLLM:
         from google import genai  # imported lazily so tests run without the SDK configured
 
         self._genai = genai
-        self.client = genai.Client(api_key=api_key)
+        from google.genai import types
+
+        # without a timeout a dropped connection can hang the process forever (seen during the eval)
+        self.client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=60_000))
         self.models = [model, *(fallbacks if fallbacks is not None else GEMINI_FALLBACK_MODELS)]
         self.name = model
         self.temperature = temperature

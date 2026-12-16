@@ -19,6 +19,18 @@ jobs:
       - run: ruff check .
       - run: pytest -q
 
+  docker-build:
+    needs: lint-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t olist-agent .
+      - name: Container starts and passes /health
+        run: |
+          docker run -d --name agent -p 8000:8000 -e GEMINI_API_KEY=dummy olist-agent
+          for i in $(seq 1 20); do curl -sf localhost:8000/health && exit 0; sleep 2; done
+          docker logs agent; exit 1
+
   eval-subset:
     # Runs a 10-question agent eval on real data when the repo has the two secrets set:
     #   gh secret set GEMINI_API_KEY ; gh secret set KAGGLE_API_TOKEN

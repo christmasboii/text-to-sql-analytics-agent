@@ -1,13 +1,15 @@
 """Execution-result matching.
 
 A prediction matches gold when, after normalising values (numbers rounded to 2 dp, midnight
-timestamps -> dates, everything to strings), the two results have the same number of rows and every
+timestamps -> dates, numeric text -> numbers, labels lower-cased without spaces/punctuation),
+the two results have the same number of rows and every
 gold column has a distinct predicted column with the same multiset of values. Row order and column
 names/order are ignored, and extra predicted columns are allowed (e.g. a helpful count column).
 """
 from __future__ import annotations
 
 import datetime as dt
+import re
 from collections import Counter
 from decimal import Decimal
 
@@ -23,7 +25,13 @@ def norm(v) -> str:
         return v.date().isoformat() if v.time() == dt.time(0) else v.isoformat()
     if isinstance(v, dt.date):
         return v.isoformat()
-    return str(v).strip()
+    t = str(v).strip()
+    try:  # numbers that came back as text, e.g. strftime(ts, '%Y') -> '2017'
+        return f"{round(float(t), 2):.2f}"
+    except ValueError:
+        pass
+    # model-invented labels: 'On Time' == 'on_time' == 'on-time'
+    return re.sub(r"[^0-9a-z]", "", t.lower())
 
 
 def columns_of(rows: list[tuple], ncols: int) -> list[Counter]:

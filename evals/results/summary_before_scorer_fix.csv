@@ -1,0 +1,4 @@
+mode,n,accuracy,sql_error_rate,avg_llm_calls,avg_tokens,avg_seconds,acc_easy,acc_hard,acc_medium
+agent,60,0.883,0.0,2.017,2589.467,9.382,1.0,0.75,0.9
+retrieval,60,0.883,0.0,1.0,967.95,1.195,1.0,0.7,0.95
+zero_shot,60,0.867,0.033,1.0,735.9,0.105,1.0,0.65,0.95
