@@ -55,7 +55,7 @@ class FakeLLM:
 
 class GeminiLLM:
     def __init__(self, model: str = GEMINI_MODEL, fallbacks: list[str] | None = None, api_key: str = GEMINI_API_KEY,
-                 temperature: float = 0.0, use_cache: bool = True, max_retries: int = 6):
+                 temperature: float = 0.0, use_cache: bool = True, max_retries: int = 6, namespace: str = ""):
         if not api_key:
             raise RuntimeError("GEMINI_API_KEY is not set (put it in .env)")
         from google import genai  # imported lazily so tests run without the SDK configured
@@ -70,10 +70,12 @@ class GeminiLLM:
         self.temperature = temperature
         self.use_cache = use_cache
         self.max_retries = max_retries
+        self.namespace = namespace  # separate cache per repeated eval run
         CACHE_DIR.mkdir(exist_ok=True)
 
     def _key(self, model, system, messages, json_mode):
-        raw = json.dumps([model, system, messages, json_mode, self.temperature], sort_keys=True)
+        raw = json.dumps([model, system, messages, json_mode, self.temperature] + ([self.namespace] if self.namespace else []),
+                         sort_keys=True)
         return CACHE_DIR / f"{hashlib.sha256(raw.encode()).hexdigest()[:32]}.json"
 
     def complete(self, system, messages, json_mode=True):
@@ -114,5 +116,5 @@ class GeminiLLM:
         raise RuntimeError(f"LLM call failed after retries: {str(last_err)[:300]}")
 
 
-def default_llm() -> LLM:
-    return GeminiLLM()
+def default_llm(namespace: str = "") -> LLM:
+    return GeminiLLM(namespace=namespace)

@@ -60,8 +60,8 @@ jobs:
       - if: steps.secrets.outputs.ok == 'true'
         name: Eval subset (every 6th question = 10 questions, all tiers)
         run: |
-          python -m evals.run_eval --modes agent --every 6 --out evals/ci
-          python -c "import pandas as pd, sys; a = pd.read_csv('evals/ci/summary.csv').accuracy.iloc[0]; print('accuracy', a); sys.exit(0 if a >= 0.6 else 1)"
+          python -m evals.run_eval --modes agent --runs 1 --every 6 --no-abstain --out evals/ci
+          python -c "import pandas as pd, sys; a = pd.read_csv('evals/ci/per_run.csv').accuracy.iloc[0]; print('accuracy', a); sys.exit(0 if a >= 0.6 else 1)"
       - if: steps.secrets.outputs.ok == 'true'
         uses: actions/upload-artifact@v4
         with:

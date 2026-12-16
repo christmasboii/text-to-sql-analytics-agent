@@ -1,0 +1,101 @@
+{
+  "infra_errors_excluded": 10,
+  "modes": {
+    "results_v2/agent": {
+      "runs": 3,
+      "accuracy_mean": 0.9252,
+      "accuracy_std": 0.0337,
+      "accuracy_min": 0.8966,
+      "accuracy_max": 0.9623,
+      "acc_hard_mean": 0.8833,
+      "n_per_run": 57
+    },
+    "results_v2_partial_flashlite31/retrieval": {
+      "runs": 1,
+      "accuracy_mean": 0.9167,
+      "accuracy_std": null,
+      "accuracy_min": 0.9167,
+      "accuracy_max": 0.9167,
+      "acc_hard_mean": 0.85,
+      "n_per_run": 60
+    },
+    "results_v2_partial_flashlite31/zero_shot": {
+      "runs": 1,
+      "accuracy_mean": 0.9333,
+      "accuracy_std": null,
+      "accuracy_min": 0.9333,
+      "accuracy_max": 0.9333,
+      "acc_hard_mean": 0.8,
+      "n_per_run": 60
+    }
+  },
+  "agent_question_stability": {
+    "always_right": 53,
+    "always_wrong": 4,
+    "flaky": 3
+  },
+  "abstention": {
+    "results_v2/agent/run1": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "ambiguous_clarified": "10/10",
+      "ambiguous_abstained": "10/10",
+      "unanswerable_refused": "9/9",
+      "unanswerable_abstained": "9/9"
+    },
+    "results_v2_partial_flashlite31/retrieval/run1": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "tp": 16,
+      "fp": 0,
+      "fn": 4,
+      "ambiguous_clarified": "6/10",
+      "ambiguous_abstained": "6/10",
+      "unanswerable_refused": "10/10",
+      "unanswerable_abstained": "10/10"
+    },
+    "results_v2_partial_flashlite31/zero_shot/run1": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "tp": 16,
+      "fp": 0,
+      "fn": 4,
+      "ambiguous_clarified": "6/10",
+      "ambiguous_abstained": "6/10",
+      "unanswerable_refused": "10/10",
+      "unanswerable_abstained": "10/10"
+    }
+  },
+  "cost_latency": {
+    "results_v2/agent": {
+      "llm_calls": 2.0,
+      "in_tok": 3543.2,
+      "out_tok": 225.7,
+      "count": 190.0,
+      "50%": 6.88,
+      "90%": 15.36,
+      "tokens_per_1k_questions": 3768900.0
+    },
+    "results_v2_partial_flashlite31/retrieval": {
+      "llm_calls": 1.0,
+      "in_tok": 1487.7,
+      "out_tok": 63.5,
+      "count": 80.0,
+      "50%": 2.16,
+      "90%": 31.24,
+      "tokens_per_1k_questions": 1551200.0
+    },
+    "results_v2_partial_flashlite31/zero_shot": {
+      "llm_calls": 1.0,
+      "in_tok": 698.6,
+      "out_tok": 65.0,
+      "count": 58.0,
+      "50%": 2.09,
+      "90%": 9.47,
+      "tokens_per_1k_questions": 763600.0
+    }
+  }
+}

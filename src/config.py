@@ -9,6 +9,8 @@ load_dotenv(ROOT / ".env")
 
 DATA_DIR = ROOT / os.getenv("DATA_DIR", "data")
 DB_PATH = Path(os.getenv("DB_PATH", DATA_DIR / "olist.duckdb"))
+if not DB_PATH.exists() and "DB_PATH" not in os.environ:
+    DB_PATH = ROOT / "demo" / "olist_demo.duckdb"  # slim copy (no geolocation) for Streamlit Cloud / quick start
 CACHE_DIR = ROOT / ".cache"
 
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini")

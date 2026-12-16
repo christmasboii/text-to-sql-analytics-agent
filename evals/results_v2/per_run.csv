@@ -1,0 +1,4 @@
+mode,run,accuracy,sql_error,false_abstain,acc_hard,abstain_precision,abstain_recall,llm_calls,in_tok,out_tok,seconds,cache_hit_rate
+agent,1,0.8333,0.0,0.0,0.7,1.0,0.95,1.775,3161.7375,187.55,7.6785,0.0
+agent,2,0.7667,0.0,0.0,0.7,,,1.8333,3365.15,231.0333,9.6383,0.0
+agent,3,0.8,0.0,0.0,0.7,,,2.0167,3639.3,233.6,185.52,0.0

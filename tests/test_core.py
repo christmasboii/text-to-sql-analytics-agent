@@ -119,3 +119,13 @@ def test_api_ask_with_fake_llm(monkeypatch):
     assert c.get("/health").json() == {"status": "ok"}
     r = c.post("/ask", json={"question": "Orders by status?"}).json()
     assert r["columns"] == ["order_status", "n"] and len(r["rows"]) == 2 and r["chart"]["type"] == "bar"
+
+
+def test_scorer_treats_month_bucket_and_month_text_as_equal():
+    import datetime as dt
+
+    from evals.scoring import match
+    gold = [(dt.datetime(2018, 1, 1), 10), (dt.datetime(2018, 2, 1), 12)]
+    pred = [("2018-02", 12), ("2018-01", 10)]
+    assert match(gold, 2, pred, 2)
+    assert not match(gold, 2, [("2018-01-15", 10), ("2018-02", 12)], 2)

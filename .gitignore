@@ -23,3 +23,5 @@ __pycache__/
 !evals/**/*.csv
 .cache/
 evals/run_log.txt
+!demo/olist_demo.duckdb
+evals/run_log*.txt

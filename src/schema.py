@@ -68,7 +68,8 @@ def samples(table: str, col: str, k: int = 4) -> list[str]:
     return [str(r[0])[:30] for r in rows]
 
 
-def describe(tables: list[str] | None = None, with_samples: bool = True, with_desc: bool = True) -> str:
+def describe(tables: list[str] | None = None, with_samples: bool = True, with_desc: bool = True,
+             with_joins: bool = True) -> str:
     cols = columns()
     tables = [t for t in (tables or cols) if t in cols]
     parts = []
@@ -81,7 +82,7 @@ def describe(tables: list[str] | None = None, with_samples: bool = True, with_de
             lines.append(f"  {c} {ty}{s}")
         parts.append("\n".join(lines))
     joins = [j for j in JOIN_HINTS if all(x.split(".")[0] in tables for x in j.split(" = "))]
-    if joins and with_desc:
+    if joins and with_joins:
         parts.append("JOINS:\n  " + "\n  ".join(joins))
     return "\n\n".join(parts)
 
