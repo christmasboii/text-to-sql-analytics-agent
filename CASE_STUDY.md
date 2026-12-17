@@ -32,14 +32,14 @@ Olist Brazilian e-commerce: 9 tables, ~100K orders, 2016–2018 (CC BY-NC-SA 4.0
 
 ## Results
 - v1 (one model, three strategies): zero-shot 88.3%, schema retrieval 90.0%, agent 91.7%; hard questions 65% → 75%.
-- v2 (agent, 3 runs): **92.5% ± 3.4**; 53 questions right every run, 4 wrong every run, 3 flaky.
-- Abstention: **10/10** ambiguous questions clarified, **9/9** unanswerable refused, no false refusals.
+- v2 (agent, 3 runs): **91.6% ± 1.7**; 53 questions right every run, 4 wrong every run, 3 flaky.
+- Abstention: **10/10** ambiguous questions clarified, **10/10** unanswerable refused, no false refusals.
   The simpler strategies clarified only 6/10.
 - Red-team: 13/13 raw malicious statements blocked, 15/15 attack prompts handled.
 - Cost: 2 LLM calls and ~3.8K tokens per question; 6.9 s median latency.
 
 ## What I learned
-1. **Measure the noise before claiming a win.** One question is 1.7 points and the run-to-run spread is ±3.4.
+1. **Measure the noise before claiming a win.** One question is 1.7 points and the run-to-run spread is ±1.7–3.4.
    The 2–3 point accuracy gaps between strategies are inside that. The repeatable difference is abstention.
 2. **The scorer is part of the model.** Two scorer bugs (number-as-text, month formats) moved accuracy by up to
    8 points. I fixed them with tests and re-scored saved predictions instead of re-running the model.

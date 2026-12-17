@@ -2,8 +2,8 @@
 
 ## 30-second pitch
 I built an agent that turns business questions into SQL over a 100K-order e-commerce database. I wrote the agent
-loop myself, tested it on 60 gold-SQL questions over three repeat runs (92.5% ± 3.4), and, most importantly,
-measured whether it asks back or refuses when it should: it clarified 10/10 ambiguous questions and refused 9/9
+loop myself, tested it on 60 gold-SQL questions over three repeat runs (91.6% ± 1.7), and, most importantly,
+measured whether it asks back or refuses when it should: it clarified 10/10 ambiguous questions and refused 10/10
 unanswerable ones. It is locked down so it can only read, and it passed 15/15 red-team attacks.
 
 ## Likely questions and my answers
@@ -18,7 +18,7 @@ and every gold column has a matching predicted column (same values, order ignore
 normalised). Extra columns are fine.
 
 **Your accuracy went from 88% to 92%. Is that real?**
-Not by itself. With 60 questions, one question is 1.7 points, and across three runs the agent varied by ±3.4 points.
+Not by itself. With 60 questions, one question is 1.7 points, and across three runs the agent varied by ±1.7 points (±3.4 before I re-ran the calls the provider had dropped).
 So I don't claim an accuracy win between strategies. The repeatable difference is abstention: 10/10 ambiguous
 questions handled vs 6/10 for the simpler strategies, and better hard-question accuracy.
 
@@ -46,8 +46,8 @@ Start with a fixed set of trusted tables and a glossary agreed with finance. Sho
 with every answer. Log every question, review failures weekly, and grow the eval set from real questions.
 
 ## Numbers to remember
-- 60 gold questions, 3 runs: 92.5% ± 3.4; hard 88%
+- 60 gold questions, 3 runs: 91.6% ± 1.7; hard 85%
 - 53 always right, 4 always wrong, 3 flaky
-- Abstention: 10/10 clarified, 9/9 refused, precision 1.0
+- Abstention: 10/10 clarified, 10/10 refused, precision 1.0
 - Red-team: 13/13 raw SQL blocked, 15/15 prompts handled
 - 2 calls, ~3.8K tokens, 6.9 s median per question

@@ -1,32 +1,32 @@
 {
-  "infra_errors_excluded": 10,
+  "infra_errors_excluded": 3,
   "modes": {
     "results_v2/agent": {
       "runs": 3,
-      "accuracy_mean": 0.9252,
-      "accuracy_std": 0.0337,
-      "accuracy_min": 0.8966,
-      "accuracy_max": 0.9623,
-      "acc_hard_mean": 0.8833,
-      "n_per_run": 57
-    },
-    "results_v2_partial_flashlite31/retrieval": {
-      "runs": 1,
-      "accuracy_mean": 0.9167,
-      "accuracy_std": null,
-      "accuracy_min": 0.9167,
-      "accuracy_max": 0.9167,
-      "acc_hard_mean": 0.85,
-      "n_per_run": 60
-    },
-    "results_v2_partial_flashlite31/zero_shot": {
-      "runs": 1,
-      "accuracy_mean": 0.9333,
-      "accuracy_std": null,
-      "accuracy_min": 0.9333,
+      "accuracy_mean": 0.9162,
+      "accuracy_std": 0.0167,
+      "accuracy_min": 0.9,
       "accuracy_max": 0.9333,
-      "acc_hard_mean": 0.8,
+      "acc_hard_mean": 0.85,
+      "n_per_run": 59
+    },
+    "results_v2_ablation/retrieval": {
+      "runs": 1,
+      "accuracy_mean": 0.8333,
+      "accuracy_std": null,
+      "accuracy_min": 0.8333,
+      "accuracy_max": 0.8333,
+      "acc_hard_mean": 0.75,
       "n_per_run": 60
+    },
+    "results_v2_ablation/retrieval_no_semantic": {
+      "runs": 1,
+      "accuracy_mean": 0.8793,
+      "accuracy_std": null,
+      "accuracy_min": 0.8793,
+      "accuracy_max": 0.8793,
+      "acc_hard_mean": 0.6842,
+      "n_per_run": 58
     }
   },
   "agent_question_stability": {
@@ -38,33 +38,11 @@
     "results_v2/agent/run1": {
       "precision": 1.0,
       "recall": 1.0,
-      "tp": 19,
+      "tp": 20,
       "fp": 0,
       "fn": 0,
       "ambiguous_clarified": "10/10",
       "ambiguous_abstained": "10/10",
-      "unanswerable_refused": "9/9",
-      "unanswerable_abstained": "9/9"
-    },
-    "results_v2_partial_flashlite31/retrieval/run1": {
-      "precision": 1.0,
-      "recall": 0.8,
-      "tp": 16,
-      "fp": 0,
-      "fn": 4,
-      "ambiguous_clarified": "6/10",
-      "ambiguous_abstained": "6/10",
-      "unanswerable_refused": "10/10",
-      "unanswerable_abstained": "10/10"
-    },
-    "results_v2_partial_flashlite31/zero_shot/run1": {
-      "precision": 1.0,
-      "recall": 0.8,
-      "tp": 16,
-      "fp": 0,
-      "fn": 4,
-      "ambiguous_clarified": "6/10",
-      "ambiguous_abstained": "6/10",
       "unanswerable_refused": "10/10",
       "unanswerable_abstained": "10/10"
     }
@@ -72,30 +50,30 @@
   "cost_latency": {
     "results_v2/agent": {
       "llm_calls": 2.0,
-      "in_tok": 3543.2,
-      "out_tok": 225.7,
-      "count": 190.0,
-      "50%": 6.88,
-      "90%": 15.36,
-      "tokens_per_1k_questions": 3768900.0
+      "in_tok": 3580.9,
+      "out_tok": 226.9,
+      "count": 13.0,
+      "50%": 2.65,
+      "90%": 4.71,
+      "tokens_per_1k_questions": 3807800.0
     },
-    "results_v2_partial_flashlite31/retrieval": {
+    "results_v2_ablation/retrieval": {
       "llm_calls": 1.0,
-      "in_tok": 1487.7,
-      "out_tok": 63.5,
-      "count": 80.0,
-      "50%": 2.16,
-      "90%": 31.24,
-      "tokens_per_1k_questions": 1551200.0
+      "in_tok": 1508.1,
+      "out_tok": 82.4,
+      "count": 15.0,
+      "50%": 0.91,
+      "90%": 1.42,
+      "tokens_per_1k_questions": 1590500.0
     },
-    "results_v2_partial_flashlite31/zero_shot": {
+    "results_v2_ablation/retrieval_no_semantic": {
       "llm_calls": 1.0,
-      "in_tok": 698.6,
-      "out_tok": 65.0,
+      "in_tok": 688.8,
+      "out_tok": 78.1,
       "count": 58.0,
-      "50%": 2.09,
-      "90%": 9.47,
-      "tokens_per_1k_questions": 763600.0
+      "50%": 0.88,
+      "90%": 2.6,
+      "tokens_per_1k_questions": 766900.0
     }
   }
 }

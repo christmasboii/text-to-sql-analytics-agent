@@ -12,7 +12,7 @@ FastAPI · Streamlit + Plotly · Docker · GitHub Actions
 Analysts spend a large share of their week answering the same ad-hoc questions ("revenue by state last quarter",
 "which sellers deliver late"). This agent answers them in seconds with SQL a human can audit. More important for a
 real team: **it asks back when a question is ambiguous and refuses when the data can't answer it**, instead of
-returning a confident wrong number. In the abstention test it clarified 10/10 ambiguous questions and refused 9/9
+returning a confident wrong number. In the abstention test it clarified 10/10 ambiguous questions and refused 10/10
 unanswerable ones, with zero false refusals on the 57 normal questions in that run.
 
 ```mermaid
@@ -33,28 +33,34 @@ flowchart LR
 ### v2: repeat runs, abstention, cost (`gemini-3.5-flash-lite`, `evals/results_v2/`)
 | | Agent (3 runs) |
 |---|---|
-| Accuracy, 60 gold questions | **92.5% ± 3.4** (min 89.7%, max 96.2%) |
-| Hard questions | 88.3% |
+| Accuracy, 60 gold questions | **91.6% ± 1.7** (min 90.0%, max 93.3%) |
+| Hard questions | 85.0% |
 | Questions right in all 3 runs / wrong in all 3 / flaky | 53 / 4 / 3 |
 | Ambiguous questions clarified | **10/10** |
-| Unanswerable questions refused | **9/9** |
+| Unanswerable questions refused | **10/10** |
 | Abstention precision / recall (run 1) | 1.00 / 1.00 |
 | LLM calls per question | 2.0 |
-| Tokens per question (in / out) | 3,543 / 226 |
-| Latency per question (median / p90) | 6.9 s / 15.4 s |
+| Tokens per question (in / out) | 3,581 / 227 |
+| Latency per question (median / p90), first uncached run | 6.9 s / 15.4 s |
 
-Ten calls in the three runs failed at the provider (HTTP 503/429 after all retries). Those are reported as
-infrastructure errors and left out of accuracy, which is why run 2 is scored on 53 questions instead of 60.
+The first pass lost ten calls to the provider (HTTP 503/429 after all retries). I re-ran only those the next day
+(successful calls replay from the cache); 3 still failed and are reported as infrastructure errors, left out of
+accuracy. Filling the gaps moved the mean from 92.5% ± 3.4 to 91.6% ± 1.7, a reminder that missing data was
+flattering the first number.
 
 For comparison, single v2 runs of the simpler strategies (on `gemini-3.1-flash-lite`, before its daily quota ran out):
 zero-shot 93.3%, schema retrieval 91.7%, and both clarified only **6/10** ambiguous questions. They are on a
 different model, so I don't compare their accuracy with the agent's. **The honest reading:** with 60 questions,
-one question is 1.7 points, and run-to-run spread is ±3.4 points. Accuracy differences of 2–3 points between
+one question is 1.7 points, and run-to-run spread is ±1.7 to ±3.4 points. Accuracy differences of 2–3 points between
 strategies are inside the noise. The clear, repeatable win of the agent is **abstention** (10/10 vs 6/10 ambiguous
 questions handled) and hard questions.
 
-**Glossary ablation (pending):** schema retrieval with vs without the business glossary is the next run. It was
-started twice and stopped both times by the free-tier daily quota, so no partial number is reported here.
+**Glossary ablation (`evals/results_v2_ablation/`, one run each, same model):** schema retrieval *with* the business
+glossary scored 83.3% overall and 75% on hard questions; *without* it, 87.9% overall and 68% on hard questions
+(2 provider errors excluded). Overall, the difference is inside the noise (one question = 1.7 points), so the
+glossary does not measurably raise accuracy on these questions. It helps on hard questions, which need the
+definitions (+7 points, a single run), and it is what lets the agent recognise ambiguous terms and ask back.
+I report it as "no overall accuracy gain", not as a win.
 
 ### v1: three strategies, same model (`gemini-3.1-flash-lite`, `evals/results/`)
 
@@ -168,5 +174,5 @@ the same licence, for non-commercial use with attribution.
 
 ## CV bullets
 - Built a text-to-SQL analytics agent from scratch (no frameworks) over a 9-table, 100K-order e-commerce database in DuckDB; it answers plain-English questions with auditable SQL, a table, a chart and an insight, served via FastAPI, Streamlit and Docker.
-- Evaluated it like a product: 60 gold-SQL questions scored by execution match over 3 repeat runs (92.5% ± 3.4, 88% on hard questions), plus a 20-question abstention set where it clarified 10/10 ambiguous and refused 9/9 unanswerable questions with no false refusals.
+- Evaluated it like a product: 60 gold-SQL questions scored by execution match over 3 repeat runs (91.6% ± 1.7, 85% on hard questions), plus a 20-question abstention set where it clarified 10/10 ambiguous and refused 10/10 unanswerable questions with no false refusals.
 - Hardened it for real users: SELECT-only guard, read-only sandboxed DB, row/time limits, 15/15 red-team prompt-injection cases passed; tracked cost (2 LLM calls, ~3.8K tokens per question) and latency (6.9 s median), with CI and a keyless demo mode.
